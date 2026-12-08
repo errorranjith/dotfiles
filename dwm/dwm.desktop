@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=dwm
+Comment=Custom lightweight dwm desktop
+Exec=/home/ranjith/.local/bin/dwm-session
+Type=Application
+DesktopNames=dwm

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+# Monochrome background
+xsetroot -solid "#101010"
+
+# Notifications
+if command -v dunst >/dev/null 2>&1 &&
+   ! pgrep -x dunst >/dev/null 2>&1; then
+    dunst &
+fi
+
+# Compositor
+if command -v picom >/dev/null 2>&1 &&
+   ! pgrep -x picom >/dev/null 2>&1; then
+    picom &
+fi
+
+# Native dwm status
+"$HOME/.config/dwm/scripts/status.sh" &
+STATUS_PID=$!
+
+# Start window manager
+"$HOME/.local/bin/dwm"
+RESULT=$?
+
+# Stop status script when dwm exits
+kill "$STATUS_PID" 2>/dev/null
+exit "$RESULT"
