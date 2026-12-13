@@ -1,0 +1,41 @@
+[global]
+    monitor = 0
+    follow = mouse
+    width = 300
+    height = (0, 150)
+    origin = top-right
+    offset = 12x36
+    scale = 0
+    notification_limit = 4
+    progress_bar = true
+    progress_bar_height = 8
+    progress_bar_frame_width = 1
+    progress_bar_min_width = 240
+    progress_bar_max_width = 240
+    progress_bar_corner_radius = 0
+    padding = 12
+    horizontal_padding = 14
+    frame_width = 2
+    frame_color = "#ffffff"
+    separator_color = frame
+    font = JetBrainsMono Nerd Font 10
+    format = "<b>%s</b>\n%b"
+    corner_radius = 0
+
+[urgency_low]
+    background = "#000000"
+    foreground = "#bbbbbb"
+    highlight = "#bbbbbb"
+    timeout = 3
+
+[urgency_normal]
+    background = "#000000"
+    foreground = "#ffffff"
+    highlight = "#ffffff"
+    timeout = 5
+
+[urgency_critical]
+    background = "#ffffff"
+    foreground = "#000000"
+    frame_color = "#ffffff"
+    timeout = 0

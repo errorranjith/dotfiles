@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+chosen=$(printf "Lock\nSuspend\nReboot\nShutdown" | dmenu -i -p "Power:" -fn "JetBrainsMono Nerd Font:size=10" -nb "#000000" -nf "#bbbbbb" -sb "#ffffff" -sf "#000000")
+
+case "$chosen" in
+    Lock)     i3lock -c 000000 ;;
+    Suspend)  systemctl suspend 2>/dev/null || loginctl suspend ;;
+    Reboot)   systemctl reboot 2>/dev/null || loginctl reboot ;;
+    Shutdown) systemctl poweroff 2>/dev/null || loginctl poweroff ;;
+esac
